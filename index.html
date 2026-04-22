@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --creme:#F5F0E8;
+  --creme-escuro:#EDE6D6;
+  --marrom:#3B2314;
+  --marrom-medio:#6B4226;
+  --marrom-claro:#A0714F;
+  --dourado:#C9A96E;
+  --texto:#2C1A0E;
+  --cinza:#7A6A5A;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--creme);
+  color:var(--texto);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 60px;
+  background:rgba(245,240,232,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(59,35,20,0.08);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;
+  letter-spacing:0.08em;
+  color:var(--marrom);
+}
+.nav-logo span{
+  display:block;font-size:10px;font-family:'Jost',sans-serif;
+  font-weight:400;letter-spacing:0.25em;
+  color:var(--marrom-claro);text-transform:uppercase;margin-top:1px;
+}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{
+  font-size:12px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cinza);text-decoration:none;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--marrom);}
+.nav-reserva{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  padding:10px 24px;border:1px solid var(--marrom);
+  background:transparent;color:var(--marrom);
+  cursor:pointer;transition:all 0.3s;font-family:'Jost',sans-serif;
+}
+.nav-reserva:hover{background:var(--marrom);color:var(--creme);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:90px;
+}
+.hero-esquerda{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 60px 80px 60px;
+}
+.hero-tag{
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--dourado);margin-bottom:28px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-tag::before{content:'';width:32px;height:1px;background:var(--dourado);}
+.hero-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;line-height:1.05;font-weight:300;
+  color:var(--marrom);margin-bottom:32px;
+}
+.hero-titulo em{font-style:italic;color:var(--marrom-claro);}
+.hero-desc{
+  font-size:15px;line-height:1.8;color:var(--cinza);
+  max-width:400px;margin-bottom:48px;
+}
+.hero-btns{display:flex;gap:16px;align-items:center;}
+.btn-primario{
+  padding:14px 36px;background:var(--marrom);color:var(--creme);
+  font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:background 0.3s;
+}
+.btn-primario:hover{background:var(--marrom-medio);}
+.btn-secundario{
+  font-size:12px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--marrom-claro);text-decoration:none;
+  border-bottom:1px solid var(--marrom-claro);padding-bottom:2px;
+}
+.hero-direita{
+  position:relative;overflow:hidden;
+  background:var(--marrom-escuro);
+}
+.hero-imagem-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(160deg, #4A2E1A 0%, #2C1A0E 50%, #6B4226 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;
+}
+.hero-foto-texto{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;font-style:italic;
+  color:rgba(245,240,232,0.4);letter-spacing:0.1em;
+}
+.hero-ornamento{
+  width:120px;height:120px;
+  border:1px solid rgba(201,169,110,0.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-ornamento-inner{
+  width:80px;height:80px;
+  border:1px solid rgba(201,169,110,0.5);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;color:rgba(201,169,110,0.7);
+}
+.hero-detalhe{
+  position:absolute;bottom:40px;right:40px;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(201,169,110,0.5);writing-mode:vertical-rl;
+}
+
+/* SOBRE */
+.sobre{
+  padding:120px 60px;
+  display:grid;grid-template-columns:1fr 2fr;gap:80px;
+  align-items:start;
+  border-top:1px solid rgba(59,35,20,0.1);
+}
+.sobre-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:120px;font-weight:300;
+  color:rgba(59,35,20,0.06);line-height:1;
+  margin-top:-20px;
+}
+.sobre-conteudo{}
+.secao-tag{
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--dourado);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.secao-tag::before{content:'';width:32px;height:1px;background:var(--dourado);}
+.sobre-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;line-height:1.15;font-weight:300;
+  color:var(--marrom);margin-bottom:28px;
+}
+.sobre-titulo em{font-style:italic;}
+.sobre-texto{
+  font-size:15px;line-height:1.9;color:var(--cinza);margin-bottom:20px;
+}
+.sobre-dados{
+  display:flex;gap:48px;margin-top:48px;
+  padding-top:40px;border-top:1px solid rgba(59,35,20,0.1);
+}
+.sobre-dado-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:300;color:var(--marrom);
+}
+.sobre-dado-label{
+  font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--cinza);margin-top:4px;
+}
+
+/* MENU */
+.menu{
+  padding:100px 60px;
+  background:var(--marrom);
+}
+.menu-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:64px;
+}
+.menu-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:300;color:var(--creme);line-height:1.1;
+}
+.menu-titulo em{font-style:italic;color:var(--dourado);}
+.menu-subtitulo{
+  font-size:13px;color:rgba(245,240,232,0.5);letter-spacing:0.1em;
+  max-width:280px;text-align:right;line-height:1.7;
+}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.menu-item{
+  background:rgba(245,240,232,0.04);
+  padding:40px 36px;
+  border:1px solid rgba(245,240,232,0.06);
+  transition:background 0.3s;
+}
+.menu-item:hover{background:rgba(245,240,232,0.08);}
+.menu-item-cat{
+  font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--dourado);margin-bottom:16px;
+}
+.menu-item-nome{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:400;color:var(--creme);margin-bottom:10px;
+}
+.menu-item-desc{
+  font-size:13px;line-height:1.7;color:rgba(245,240,232,0.5);margin-bottom:20px;
+}
+.menu-item-preco{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--dourado);
+}
+
+/* EXPERIÊNCIAS */
+.experiencias{
+  padding:120px 60px;
+}
+.exp-header{text-align:center;margin-bottom:72px;}
+.exp-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:300;color:var(--marrom);margin-bottom:16px;
+}
+.exp-titulo em{font-style:italic;}
+.exp-desc{font-size:14px;color:var(--cinza);letter-spacing:0.05em;line-height:1.8;}
+.exp-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+}
+.exp-card{
+  padding:40px;
+  border:1px solid rgba(59,35,20,0.1);
+  transition:border-color 0.3s,transform 0.3s;
+}
+.exp-card:hover{border-color:var(--dourado);transform:translateY(-4px);}
+.exp-icone{
+  width:48px;height:48px;margin-bottom:24px;
+  border:1px solid var(--dourado);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.exp-card-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:400;color:var(--marrom);margin-bottom:12px;
+}
+.exp-card-desc{font-size:14px;line-height:1.8;color:var(--cinza);}
+.exp-card-detalhe{
+  margin-top:24px;font-size:12px;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--dourado);
+}
+
+/* BRUNCH */
+.brunch{
+  padding:100px 60px;
+  background:var(--creme-escuro);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.brunch-conteudo{}
+.brunch-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;line-height:1.1;font-weight:300;
+  color:var(--marrom);margin-bottom:24px;
+}
+.brunch-titulo em{font-style:italic;}
+.brunch-texto{font-size:15px;line-height:1.9;color:var(--cinza);margin-bottom:32px;}
+.brunch-horario{
+  padding:24px 32px;
+  border-left:2px solid var(--dourado);
+  margin-bottom:36px;
+}
+.brunch-horario-titulo{
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--dourado);margin-bottom:8px;
+}
+.brunch-horario-info{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;color:var(--marrom);
+}
+.brunch-visual{
+  background:linear-gradient(140deg,#4A2E1A,#3B2314);
+  padding:60px;
+  display:flex;flex-direction:column;gap:24px;
+}
+.brunch-item{
+  padding-bottom:24px;
+  border-bottom:1px solid rgba(245,240,232,0.08);
+  display:flex;justify-content:space-between;align-items:start;
+}
+.brunch-item:last-child{border-bottom:none;padding-bottom:0;}
+.brunch-item-nome{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--creme);font-weight:300;
+}
+.brunch-item-detalhe{font-size:12px;color:rgba(245,240,232,0.45);margin-top:4px;}
+.brunch-item-preco{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;color:var(--dourado);white-space:nowrap;
+}
+
+/* CONTATO */
+.contato{
+  padding:120px 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:100px;
+}
+.contato-esq{}
+.contato-titulo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;line-height:1.1;font-weight:300;
+  color:var(--marrom);margin-bottom:28px;
+}
+.contato-titulo em{font-style:italic;}
+.contato-texto{font-size:15px;line-height:1.9;color:var(--cinza);margin-bottom:48px;}
+.contato-info{display:flex;flex-direction:column;gap:24px;}
+.contato-info-item{}
+.contato-info-label{
+  font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--dourado);margin-bottom:6px;
+}
+.contato-info-valor{font-size:15px;color:var(--marrom);}
+.contato-form{display:flex;flex-direction:column;gap:20px;padding-top:16px;}
+.form-grupo{display:flex;flex-direction:column;gap:8px;}
+.form-label{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cinza);
+}
+.form-input,.form-select,.form-textarea{
+  background:transparent;border:none;
+  border-bottom:1px solid rgba(59,35,20,0.2);
+  padding:12px 0;font-size:15px;font-family:'Jost',sans-serif;
+  color:var(--marrom);outline:none;
+  transition:border-color 0.3s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-bottom-color:var(--dourado);
+}
+.form-textarea{resize:none;height:100px;}
+.form-select{cursor:pointer;}
+.form-btn{
+  margin-top:12px;padding:16px;
+  background:var(--marrom);color:var(--creme);
+  font-size:12px;letter-spacing:0.25em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:background 0.3s;
+}
+.form-btn:hover{background:var(--marrom-medio);}
+
+/* FOOTER */
+footer{
+  padding:48px 60px;
+  background:var(--marrom);
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(245,240,232,0.05);
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--creme);font-weight:400;letter-spacing:0.08em;
+}
+.footer-copy{
+  font-size:12px;color:rgba(245,240,232,0.3);letter-spacing:0.1em;
+}
+.footer-links{display:flex;gap:32px;}
+.footer-links a{
+  font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(245,240,232,0.4);text-decoration:none;transition:color 0.3s;
+}
+.footer-links a:hover{color:var(--dourado);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-esquerda>*{animation:fadeUp 0.7s ease both;}
+.hero-tag{animation-delay:0.1s;}
+.hero-titulo{animation-delay:0.25s;}
+.hero-desc{animation-delay:0.4s;}
+.hero-btns{animation-delay:0.55s;}
+</style>
+
+<nav>
+  <div class="nav-logo">
+    Café Mirante
+    <span>Belo Horizonte · desde 2018</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="#brunch">Brunch</a></li>
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-reserva">Reservar mesa</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-esquerda">
+    <div class="hero-tag">Cafeteria especial · Casarão histórico</div>
+    <h1 class="hero-titulo">
+      Onde o café<br>
+      vira uma <em>experiência</em>
+    </h1>
+    <p class="hero-desc">
+      No coração de Belo Horizonte, o Café Mirante ocupa um casarão do século XX com varanda para as montanhas. Grãos de origem única, preparo artesanal e aquela pausa que o seu dia merece.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primario">Ver cardápio</button>
+      <a href="#sobre" class="btn-secundario">Nossa história</a>
+    </div>
+  </div>
+  <div class="hero-direita">
+      <p class="hero-foto-texto"><img src="imagens/Cozy Rustic Coffee Shop with Greenery & Warm Wood Decor.jpg" alt="Interior do Café Mirante"
+        style="width:100%; height:100%; object-fit:cover; object-position:center top;">></p>
+    </div>
+    <div class="hero-detalhe">Aberto todos os dias · 8h às 19h</div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="sobre-num">01</div>
+  <div class="sobre-conteudo">
+    <div class="secao-tag">Nossa história</div>
+    <h2 class="sobre-titulo">Um casarão que<br>guarda <em>memórias</em></h2>
+    <p class="sobre-texto">
+      O Café Mirante nasceu em 2018 quando Ana e Pedro Figueiredo restauraram o casarão da família, construído em 1924 no bairro Santa Tereza. O nome vem da varanda que olha para a Serra do Curral — o mirante que os avós nunca deixavam de visitar ao entardecer.
+    </p>
+    <p class="sobre-texto">
+      Trabalhamos com fazendas certificadas de Minas Gerais, Sul de Minas e Chapada Diamantina. Cada xícara conta a história de onde veio — o solo, a altitude, as mãos que colheram.
+    </p>
+    <div class="sobre-dados">
+      <div>
+        <div class="sobre-dado-num">6+</div>
+        <div class="sobre-dado-label">origens de café</div>
+      </div>
+      <div>
+        <div class="sobre-dado-num">12</div>
+        <div class="sobre-dado-label">workshops por ano</div>
+      </div>
+      <div>
+        <div class="sobre-dado-num">1924</div>
+        <div class="sobre-dado-label">ano do casarão</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio">
+  <div class="menu-header">
+    <h2 class="menu-titulo">O que<br>preparamos <em>para você</em></h2>
+    <p class="menu-subtitulo">Todos os grãos são frescos, torrados em parceria com torrefattores mineiros.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-cat">Métodos filtrados</div>
+      <div class="menu-item-nome">V60 de origem</div>
+      <p class="menu-item-desc">Extração lenta que revela as nuances florais e frutadas do grão. Servido com ficha de origem.</p>
+      <div class="menu-item-preco">R$ 18</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-cat">Espresso</div>
+      <div class="menu-item-nome">Espresso duplo</div>
+      <p class="menu-item-desc">Blend exclusivo de duas fazendas do Sul de Minas. Corpo intenso, finalização de chocolate amargo.</p>
+      <div class="menu-item-preco">R$ 12</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-cat">Especiais</div>
+      <div class="menu-item-nome">Mirante Latte</div>
+      <p class="menu-item-desc">Espresso, leite vaporizado e uma fina camada de especiarias — canela, cardamomo e cravo.</p>
+      <div class="menu-item-preco">R$ 22</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-cat">Frios</div>
+      <div class="menu-item-nome">Cold brew 24h</div>
+      <p class="menu-item-desc">Extração a frio por 24 horas. Suave, levemente adocicado, sem nenhuma amargura.</p>
+      <div class="menu-item-preco">R$ 16</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-cat">Acompanhamentos</div>
+      <div class="menu-item-nome">Bolo de fubá da vó</div>
+      <p class="menu-item-desc">Receita da família Figueiredo, assado no fogão a lenha. Serve dois, vai bem com qualquer método.</p>
+      <div class="menu-item-preco">R$ 20</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-cat">Acompanhamentos</div>
+      <div class="menu-item-nome">Pão de queijo artesanal</div>
+      <p class="menu-item-desc">Com queijo canastra meia-cura, assado na hora. Disponível até meio-dia ou enquanto durar.</p>
+      <div class="menu-item-preco">R$ 9</div>
+    </div>
+  </div>
+</section>
+
+<section class="experiencias" id="workshops">
+  <div class="exp-header">
+    <div class="secao-tag" style="justify-content:center">Experiências</div>
+    <h2 class="exp-titulo">Além da <em>xícara</em></h2>
+    <p class="exp-desc">Vivências que aproximam você da cultura do café especial</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-icone">◈</div>
+      <div class="exp-card-titulo">Workshop de métodos</div>
+      <p class="exp-card-desc">Aprenda a preparar V60, Chemex e Aeropress com nossos baristas. Inclui degustação de três origens e material didático.</p>
+      <div class="exp-card-detalhe">Sábados · R$ 120 por pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icone">◇</div>
+      <div class="exp-card-titulo">Cupping sensorial</div>
+      <p class="exp-card-desc">Sessão guiada de degustação para desenvolver seu paladar. Comparamos até seis origens diferentes em roda comentada.</p>
+      <div class="exp-card-detalhe">Quinzenais · R$ 90 por pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icone">◉</div>
+      <div class="exp-card-titulo">Visita à fazenda</div>
+      <p class="exp-card-desc">Excursão trimestral à Fazenda Recanto, no Sul de Minas. Colheita, processamento e almoço com a família produtora.</p>
+      <div class="exp-card-detalhe">Trimestral · consulte vagas</div>
+    </div>
+  </div>
+</section>
+
+<section class="brunch" id="brunch">
+  <div class="brunch-conteudo">
+    <div class="secao-tag">Fim de semana</div>
+    <h2 class="brunch-titulo">Brunch na<br><em>varanda</em></h2>
+    <p class="brunch-texto">
+      Aos sábados e domingos, a varanda do casarão vira um lugar ainda mais especial. O brunch reúne o melhor da cozinha mineira com café especial, numa mesa farta que convida a ficar.
+    </p>
+    <div class="brunch-horario">
+      <div class="brunch-horario-titulo">Horário do brunch</div>
+      <div class="brunch-horario-info">Sábados e domingos · 9h às 13h</div>
+    </div>
+    <button class="btn-primario">Reservar para o brunch</button>
+  </div>
+  <div class="brunch-visual">
+    <div class="brunch-item">
+      <div>
+        <div class="brunch-item-nome">Mesa de frios mineiros</div>
+        <div class="brunch-item-detalhe">Queijo canastra, linguiça artesanal, geleia de jabuticaba</div>
+      </div>
+      <div class="brunch-item-preco">R$ 48</div>
+    </div>
+    <div class="brunch-item">
+      <div>
+        <div class="brunch-item-nome">Panquecas com doce de leite</div>
+        <div class="brunch-item-detalhe">Massa de baunilha, creme de mascarpone, fruta da estação</div>
+      </div>
+      <div class="brunch-item-preco">R$ 38</div>
+    </div>
+    <div class="brunch-item">
+      <div>
+        <div class="brunch-item-nome">Ovos beneditinos da casa</div>
+        <div class="brunch-item-detalhe">Pão artesanal, presunto de parma, hollandaise de limão siciliano</div>
+      </div>
+      <div class="brunch-item-preco">R$ 44</div>
+    </div>
+    <div class="brunch-item">
+      <div>
+        <div class="brunch-item-nome">Pacote brunch completo</div>
+        <div class="brunch-item-detalhe">Prato + café método filtrado + suco natural</div>
+      </div>
+      <div class="brunch-item-preco">R$ 72</div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="contato-esq">
+    <div class="secao-tag">Visite-nos</div>
+    <h2 class="contato-titulo">Venha tomar<br>um <em>café</em></h2>
+    <p class="contato-texto">
+      Estamos no coração do Santa Tereza, a poucos minutos do centro de BH. A varanda está sempre aberta para quem quiser desacelerar.
+    </p>
+    <div class="contato-info">
+      <div class="contato-info-item">
+        <div class="contato-info-label">Endereço</div>
+        <div class="contato-info-valor">Rua Tatiquira, 142 — Santa Tereza<br>Belo Horizonte, MG</div>
+      </div>
+      <div class="contato-info-item">
+        <div class="contato-info-label">Horários</div>
+        <div class="contato-info-valor">Seg a Sex · 8h às 19h<br>Sáb e Dom · 8h às 20h (brunch até 13h)</div>
+      </div>
+      <div class="contato-info-item">
+        <div class="contato-info-label">Contato</div>
+        <div class="contato-info-valor">(31) 99812-4450<br>contato@cafemirante.com.br</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="secao-tag">Reservas</div>
+    <form class="contato-form" onsubmit="return false">
+      <div class="form-grupo">
+        <label class="form-label">Seu nome</label>
+        <input class="form-input" type="text" placeholder="Ana Figueiredo">
+      </div>
+      <div class="form-grupo">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" placeholder="ana@email.com">
+      </div>
+      <div class="form-grupo">
+        <label class="form-label">Ocasião</label>
+        <select class="form-select">
+          <option>Brunch de fim de semana</option>
+          <option>Workshop de métodos</option>
+          <option>Cupping sensorial</option>
+          <option>Visita à fazenda</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-grupo">
+        <label class="form-label">Mensagem</label>
+        <textarea class="form-textarea" placeholder="Número de pessoas, data preferida..."></textarea>
+      </div>
+      <button class="form-btn">Enviar reserva</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Café Mirante</div>
+  <div class="footer-copy">© 2024 Café Mirante · Todos os direitos reservados</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Google Maps</a>
+  </div>
+</footer>
